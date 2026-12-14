@@ -1,0 +1,398 @@
+{
+  "label": "Synthetic data. Quillmoor is fictitious.",
+  "source_file": "data/alerts.csv (202,341 rows, generate.py SEED 2026)",
+  "prep": {
+    "rows_loaded": 202341,
+    "upper_case_fixed": 100,
+    "negative_minutes_removed": 50,
+    "rows_analysed": 202291
+  },
+  "f1_alerts_per_analyst_day": {
+    "before": 31.1,
+    "after": 46.2
+  },
+  "f1_days_waiting": {
+    "before": 3.5,
+    "after": 0.5
+  },
+  "f2_qa_miss_pct": {
+    "all_before": 2.0,
+    "all_after": 1.8,
+    "complex_before": 5.1,
+    "complex_after": 4.0,
+    "n_before": 1740,
+    "n_after": 13533
+  },
+  "f2_str_per_1000": {
+    "before": 31.6,
+    "after": 26.8,
+    "by_scenario": {
+      "high_risk_corridor": {
+        "after": 51.1,
+        "before": 62.5
+      },
+      "rapid_movement": {
+        "after": 19.0,
+        "before": 20.7
+      },
+      "sanctions_name_match": {
+        "after": 9.9,
+        "before": 13.7
+      },
+      "structuring": {
+        "after": 59.6,
+        "before": 65.4
+      },
+      "unusual_inflow": {
+        "after": 23.2,
+        "before": 27.1
+      }
+    },
+    "inferred_fewer_strs": 796
+  },
+  "f3_team_miss_pct_after": {
+    "overall": {
+      "in_house": 3.0,
+      "vendor": 1.0
+    },
+    "by_scenario": {
+      "high_risk_corridor": {
+        "in_house": 4.2,
+        "vendor": 2.9
+      },
+      "rapid_movement": {
+        "in_house": 1.6,
+        "vendor": 1.1
+      },
+      "sanctions_name_match": {
+        "in_house": 1.0,
+        "vendor": 0.6
+      },
+      "structuring": {
+        "in_house": 4.7,
+        "vendor": 1.8
+      },
+      "unusual_inflow": {
+        "in_house": 2.3,
+        "vendor": 0.9
+      }
+    },
+    "n_by_scenario": {
+      "high_risk_corridor": {
+        "in_house": 1516,
+        "vendor": 475
+      },
+      "rapid_movement": {
+        "in_house": 1155,
+        "vendor": 3258
+      },
+      "sanctions_name_match": {
+        "in_house": 688,
+        "vendor": 2626
+      },
+      "structuring": {
+        "in_house": 1043,
+        "vendor": 228
+      },
+      "unusual_inflow": {
+        "in_house": 1034,
+        "vendor": 1510
+      }
+    },
+    "complex_share_pct": {
+      "in_house": 48.2,
+      "vendor": 8.8
+    }
+  },
+  "f4_flood": {
+    "median_daily": 371.0,
+    "flood_mean_daily": 639,
+    "flood_total": 13417,
+    "flood_days": 21
+  },
+  "f5_spillover": {
+    "flood_miss_pct": 5.1,
+    "flood_n": 136,
+    "other_miss_pct": 3.9,
+    "other_n": 3126,
+    "flood_minutes": 10.4,
+    "other_minutes": 14.2
+  },
+  "f6_language": {
+    "str_per_1000": {
+      "english": 26.0,
+      "other": 31.2
+    },
+    "qa_miss_pct": {
+      "english": 1.8,
+      "other": 1.9
+    },
+    "str_within_scenario": {
+      "high_risk_corridor": {
+        "english": 52.6,
+        "other": 51.7
+      },
+      "rapid_movement": {
+        "english": 17.8,
+        "other": 17.0
+      },
+      "sanctions_name_match": {
+        "english": 10.2,
+        "other": 10.8
+      },
+      "structuring": {
+        "english": 59.9,
+        "other": 63.4
+      },
+      "unusual_inflow": {
+        "english": 23.1,
+        "other": 25.7
+      }
+    },
+    "complex_share_pct": {
+      "english": 23.7,
+      "other": 36.6
+    }
+  },
+  "f7_restriction_hours": {
+    "before_mean": 104.5,
+    "after_mean": 30.8,
+    "before_median": 89.5,
+    "after_median": 21.9
+  },
+  "f8_rfi_hours_after": {
+    "english": 45.2,
+    "other": 95.5,
+    "n_english": 13659,
+    "n_other": 2178
+  },
+  "f9_tenure_after": {
+    "under12_pct": 1.0,
+    "over12_pct": 2.3,
+    "vendor_under12_pct": 1.0,
+    "vendor_over12_pct": 1.1
+  },
+  "monthly_qa_miss_pct": [
+    {
+      "month": "2025-01",
+      "team": "in_house",
+      "pct": 2.4,
+      "n": 254
+    },
+    {
+      "month": "2025-01",
+      "team": "vendor",
+      "pct": 0.9,
+      "n": 347
+    },
+    {
+      "month": "2025-02",
+      "team": "in_house",
+      "pct": 4.9,
+      "n": 223
+    },
+    {
+      "month": "2025-02",
+      "team": "vendor",
+      "pct": 0.9,
+      "n": 331
+    },
+    {
+      "month": "2025-03",
+      "team": "in_house",
+      "pct": 3.0,
+      "n": 237
+    },
+    {
+      "month": "2025-03",
+      "team": "vendor",
+      "pct": 1.1,
+      "n": 348
+    },
+    {
+      "month": "2025-04",
+      "team": "in_house",
+      "pct": 4.5,
+      "n": 379
+    },
+    {
+      "month": "2025-04",
+      "team": "vendor",
+      "pct": 1.1,
+      "n": 568
+    },
+    {
+      "month": "2025-05",
+      "team": "in_house",
+      "pct": 3.6,
+      "n": 388
+    },
+    {
+      "month": "2025-05",
+      "team": "vendor",
+      "pct": 1.8,
+      "n": 508
+    },
+    {
+      "month": "2025-06",
+      "team": "in_house",
+      "pct": 4.0,
+      "n": 302
+    },
+    {
+      "month": "2025-06",
+      "team": "vendor",
+      "pct": 0.4,
+      "n": 507
+    },
+    {
+      "month": "2025-07",
+      "team": "in_house",
+      "pct": 3.0,
+      "n": 305
+    },
+    {
+      "month": "2025-07",
+      "team": "vendor",
+      "pct": 1.2,
+      "n": 488
+    },
+    {
+      "month": "2025-08",
+      "team": "in_house",
+      "pct": 1.1,
+      "n": 355
+    },
+    {
+      "month": "2025-08",
+      "team": "vendor",
+      "pct": 1.3,
+      "n": 533
+    },
+    {
+      "month": "2025-09",
+      "team": "in_house",
+      "pct": 3.1,
+      "n": 353
+    },
+    {
+      "month": "2025-09",
+      "team": "vendor",
+      "pct": 1.0,
+      "n": 520
+    },
+    {
+      "month": "2025-10",
+      "team": "in_house",
+      "pct": 2.3,
+      "n": 342
+    },
+    {
+      "month": "2025-10",
+      "team": "vendor",
+      "pct": 1.1,
+      "n": 621
+    },
+    {
+      "month": "2025-11",
+      "team": "in_house",
+      "pct": 3.8,
+      "n": 315
+    },
+    {
+      "month": "2025-11",
+      "team": "vendor",
+      "pct": 0.6,
+      "n": 470
+    },
+    {
+      "month": "2025-12",
+      "team": "in_house",
+      "pct": 2.4,
+      "n": 368
+    },
+    {
+      "month": "2025-12",
+      "team": "vendor",
+      "pct": 1.0,
+      "n": 510
+    },
+    {
+      "month": "2026-01",
+      "team": "in_house",
+      "pct": 2.7,
+      "n": 371
+    },
+    {
+      "month": "2026-01",
+      "team": "vendor",
+      "pct": 0.9,
+      "n": 567
+    },
+    {
+      "month": "2026-02",
+      "team": "in_house",
+      "pct": 2.5,
+      "n": 485
+    },
+    {
+      "month": "2026-02",
+      "team": "vendor",
+      "pct": 1.0,
+      "n": 717
+    },
+    {
+      "month": "2026-03",
+      "team": "in_house",
+      "pct": 2.5,
+      "n": 365
+    },
+    {
+      "month": "2026-03",
+      "team": "vendor",
+      "pct": 0.6,
+      "n": 486
+    },
+    {
+      "month": "2026-04",
+      "team": "in_house",
+      "pct": 4.2,
+      "n": 360
+    },
+    {
+      "month": "2026-04",
+      "team": "vendor",
+      "pct": 1.1,
+      "n": 563
+    },
+    {
+      "month": "2026-05",
+      "team": "in_house",
+      "pct": 2.1,
+      "n": 380
+    },
+    {
+      "month": "2026-05",
+      "team": "vendor",
+      "pct": 1.5,
+      "n": 529
+    },
+    {
+      "month": "2026-06",
+      "team": "in_house",
+      "pct": 3.0,
+      "n": 368
+    },
+    {
+      "month": "2026-06",
+      "team": "vendor",
+      "pct": 1.2,
+      "n": 510
+    }
+  ],
+  "people_per_team": {
+    "in_house": 5,
+    "vendor": 7
+  },
+  "privacy_rule": "No figure is shown for fewer than 3 analysts or fewer than 3 alerts."
+}

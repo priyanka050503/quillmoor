@@ -1,0 +1,76 @@
+PREPARATION
+  P0 rows loaded from data/alerts.csv: 202,341
+  P1 scenario names in upper case, set to lower case: 100 fixed; rows 202,341
+  P2 rows with negative minutes_spent removed: 50; rows now 202,291
+  P3 joined analysts.csv on analyst_id: rows 202,291 (no change expected)
+  QA-sampled cleared alerts used for miss rates: 15,273
+
+F1  THE DASHBOARD IMPROVES: alerts reviewed per analyst-day
+  filter: rows per (analyst_id, decided_date), mean, split by decided_date < / >= 2025-04-01
+  before 31.1  after 46.2
+  days from created_date to decided_date: before 3.5  after 0.5
+
+F2  THE FIRM'S QUALITY CHECK: QA finds the alert should have been escalated
+  filter: qa_sampled == 1; miss = qa_result == 'should_have_escalated'
+  all alerts: before 2.0% of 1,740  after 1.8% of 13,533
+  complex alerts (corridor, structuring) before: 5.1% of 430
+  complex alerts (corridor, structuring) after: 4.0% of 3,262
+  -> QA's own measure barely moves. Does that mean nothing was missed? Next check:
+
+F2b THE HIDDEN FIGURE: suspicious transaction reports (STRs) found per 1,000 alerts
+  filter: all rows except decided_date 2026-02-02..2026-02-22; str_filed mean x 1000
+  all scenarios: before 31.6  after 26.8
+    high_risk_corridor     before  62.5   after  51.1
+    rapid_movement         before  20.7   after  19.0
+    sanctions_name_match   before  13.7   after   9.9
+    structuring            before  65.4   after  59.6
+    unusual_inflow         before  27.1   after  23.2
+  inferred: at the before-rate, the 165,904 after-target alerts would have
+  produced about 796 more STRs than they did (label: inferred)
+
+F3  A MISLEADING AVERAGE: vendor vs in-house QA miss rate, after the target
+  filter: qa_sampled == 1 and decided_date >= 2025-04-01
+  overall: in-house 3.0%  vendor 1.0%
+  within each scenario (miss %, n):
+    high_risk_corridor     in-house   4.2% (n=1516)   vendor   2.9% (n=475)
+    rapid_movement         in-house   1.6% (n=1155)   vendor   1.1% (n=3258)
+    sanctions_name_match   in-house   1.0% (n=688)   vendor   0.6% (n=2626)
+    structuring            in-house   4.7% (n=1043)   vendor   1.8% (n=228)
+    unusual_inflow         in-house   2.3% (n=1034)   vendor   0.9% (n=1510)
+  share of complex alerts: in-house 48.2%  vendor 8.8%
+
+F4  ONLY SCALE SHOWS IT: the alert flood
+  filter: rows per decided_date; flood = 2026-02-02 to 2026-02-22
+  median alerts a day (whole period): 371
+  mean alerts a day in the flood: 639  (total 13,417 over 21 days)
+
+F5  SPILLOVER: complex alerts reviewed during the flood
+  filter: qa_sampled == 1, after target, scenario in corridor/structuring, split by decided_date in flood
+  in flood 5.1% (n=136)   other days 3.9% (n=3126)
+  mean minutes on complex alerts: flood 10.4  other days 14.2
+
+F6  A PATTERN THAT ISN'T THERE: customer language and risk
+  filter: all rows; then within each scenario
+  STRs per 1,000 alerts: english 26.0  other 31.2
+  QA miss %: english 1.8  other 1.9
+  STRs per 1,000 alerts within each scenario:
+    high_risk_corridor     english  52.6 (n=23,647)   other  51.7 (n=6,091)
+    rapid_movement         english  17.8 (n=57,210)   other  17.0 (n=6,517)
+    sanctions_name_match   english  10.2 (n=43,435)   other  10.8 (n=4,899)
+    structuring            english  59.9 (n=18,574)   other  63.4 (n=2,762)
+    unusual_inflow         english  23.1 (n=35,219)   other  25.7 (n=3,937)
+  share of complex alerts: english 23.7%  other 36.6%
+
+F7  CUSTOMERS: hours an account stays restricted
+  filter: account_restricted == 1
+  before: mean 104.5h, median 89.5h (n=6,925)
+  after:  mean 30.8h, median 21.9h (n=52,560)
+
+F8  ACCESSIBILITY: restriction hours when an RFI is sent, by language
+  filter: rfi_sent == 1 and decided_date >= 2025-04-01
+  english 45.2h (n=13,659)   other 95.5h (n=2,178)
+
+F9  A FALSE PATTERN: tenure
+  filter: qa_sampled == 1, after target, tenure_months < 12 vs >= 12
+  under 12 months 1.0%   12+ months 2.3%
+  within the vendor team only: under 12 months 1.0% (n=4732)   12+ months 1.1% (n=3365)
