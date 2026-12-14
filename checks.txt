@@ -1,0 +1,26 @@
+CHECK 1  Row and column counts
+  alerts.csv: 202,341 rows x 16 columns
+  analysts.csv: 12 rows x 3 columns
+  voices.csv: 300 rows x 4 columns
+  Main table has at least 50,000 rows: True
+
+CHECK 2  Anchors: value in the data next to the published figure
+  A1 alerts cleared (false positives): 94.7%   (source: c.70-95% SWIFT study; 90-95% Columbia SIPA)
+  A2 alerts ending in an STR: 2.7%   (source: 2-10% SWIFT study)
+  A3 other-language customers: 12.0%   (source: 12% non-Irish citizens, CSO Census 2022)
+
+CHECK 3  Impossible or dirty values (expected: R12 in planted.md)
+  scenario values not in the allowed list: 100
+  negative minutes_spent: 50
+  negative restriction_hours: 0
+  decided_date outside 2025-01-01..2026-06-30: 0
+  created after decided: 0
+  STR filed on a cleared alert: 0
+  voices not labelled fictitious: 0
+  analyst_id in alerts but not in analysts.csv: 0
+
+CHECK 4  Privacy: smallest number of PEOPLE behind each grouping I plan to show
+  analysts per team: {'in_house': 5, 'vendor': 7}
+  (Any figure must cover at least 3 people. Per-analyst figures cover 1 person,
+   so the app shows team-level figures only.)
+  smallest alert count in team x scenario x language: 1
