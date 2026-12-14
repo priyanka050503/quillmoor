@@ -390,6 +390,116 @@
       "n": 510
     }
   ],
+  "monthly_str_per_1000": [
+    {
+      "month": "2025-01",
+      "rate": 32.3,
+      "n": 7735,
+      "analysts": 12
+    },
+    {
+      "month": "2025-02",
+      "rate": 30.3,
+      "n": 7655,
+      "analysts": 12
+    },
+    {
+      "month": "2025-03",
+      "rate": 32.1,
+      "n": 7580,
+      "analysts": 12
+    },
+    {
+      "month": "2025-04",
+      "rate": 27.5,
+      "n": 12283,
+      "analysts": 12
+    },
+    {
+      "month": "2025-05",
+      "rate": 26.1,
+      "n": 12055,
+      "analysts": 12
+    },
+    {
+      "month": "2025-06",
+      "rate": 26.0,
+      "n": 11007,
+      "analysts": 12
+    },
+    {
+      "month": "2025-07",
+      "rate": 27.2,
+      "n": 11352,
+      "analysts": 12
+    },
+    {
+      "month": "2025-08",
+      "rate": 26.5,
+      "n": 11835,
+      "analysts": 12
+    },
+    {
+      "month": "2025-09",
+      "rate": 28.6,
+      "n": 11085,
+      "analysts": 12
+    },
+    {
+      "month": "2025-10",
+      "rate": 29.7,
+      "n": 11905,
+      "analysts": 12
+    },
+    {
+      "month": "2025-11",
+      "rate": 28.7,
+      "n": 11210,
+      "analysts": 12
+    },
+    {
+      "month": "2025-12",
+      "rate": 25.0,
+      "n": 11796,
+      "analysts": 12
+    },
+    {
+      "month": "2026-01",
+      "rate": 24.2,
+      "n": 12145,
+      "analysts": 12
+    },
+    {
+      "month": "2026-02",
+      "rate": 17.3,
+      "n": 15915,
+      "analysts": 12
+    },
+    {
+      "month": "2026-03",
+      "rate": 27.8,
+      "n": 11195,
+      "analysts": 12
+    },
+    {
+      "month": "2026-04",
+      "rate": 26.8,
+      "n": 12022,
+      "analysts": 12
+    },
+    {
+      "month": "2026-05",
+      "rate": 26.8,
+      "n": 11716,
+      "analysts": 12
+    },
+    {
+      "month": "2026-06",
+      "rate": 24.7,
+      "n": 11800,
+      "analysts": 12
+    }
+  ],
   "people_per_team": {
     "in_house": 5,
     "vendor": 7

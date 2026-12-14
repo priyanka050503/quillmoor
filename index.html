@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quillmoor: changing the 45-a-day alert target</title>
+<style>
+  body { margin:0; font:17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         color:#1d2433; background:#f6f7f9; }
+  .label { background:#fff4d6; border-bottom:1px solid #e8d48f; padding:8px 16px;
+           font-weight:600; text-align:center; font-size:14px; }
+  main { max-width:720px; margin:0 auto; padding:24px 16px 48px; }
+  h1 { font-size:1.8rem; line-height:1.25; margin:8px 0 12px; }
+  .claim { background:#fff; border:1px solid #dde2ea; border-radius:10px; padding:14px 16px; margin:12px 0; }
+  .claim strong { font-size:1.15rem; }
+  .src { font:12px/1.4 ui-monospace, Menlo, Consolas, monospace; color:#5b6577; margin-top:6px; }
+  .cta { display:inline-block; background:#1d2433; color:#fff; text-decoration:none;
+         padding:12px 20px; border-radius:8px; font-weight:600; margin-top:12px; }
+  .note { font-size:14px; color:#5b6577; }
+</style>
+</head>
+<body>
+<div class="label">Synthetic data. Quillmoor is fictitious. No real firm, person or customer is shown.</div>
+<main>
+  <p class="note">For: Quillmoor's AML analysts, in-house and vendor team</p>
+  <h1>We are changing how we count your work on alerts.</h1>
+  <p>Since 1 April 2025 everyone has worked to 45 alerts a day. We looked at every alert
+     from January 2025 to June 2026 to see what that target did. Three things we found:</p>
+
+  <div class="claim">
+    <strong>Alerts now wait about half a day for a decision, down from 3.5 days.</strong>
+    <div class="src">source: summary.json → f1_days_waiting (3.5 → 0.5), from data/alerts.csv</div>
+  </div>
+  <div class="claim">
+    <strong>For every 1,000 alerts, we now find 26.8 suspicious transactions to report, down from 31.6.</strong>
+    <div class="src">source: summary.json → f2_str_per_1000 (31.6 → 26.8), from data/alerts.csv, Feb 2026 rule fault excluded</div>
+  </div>
+  <div class="claim">
+    <strong>Customers who use the app in another language wait about twice as long after we ask them for information (95.5 hours against 45.2).</strong>
+    <div class="src">source: summary.json → f8_rfi_hours_after, from data/alerts.csv</div>
+  </div>
+
+  <p>So we want to keep the speed and win back the quality. Complex alerts should get the
+     time they need, and what we find should count as much as how many we clear.
+     See the numbers, and tell us anonymously where the target gets in your way.</p>
+  <a class="cta" href="app.html">See the evidence and raise a concern →</a>
+  <p class="note" style="margin-top:24px">Questions: <a href="mailto:fincrime@quillmoor.example">fincrime@quillmoor.example</a>
+     (fictitious address). Code and data: <a href="https://github.com/priyanka050503/quillmoor">github.com/priyanka050503/quillmoor</a></p>
+</main>
+</body>
+</html>

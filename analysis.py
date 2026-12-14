@@ -198,6 +198,12 @@ m = qa.assign(month=qa["decided_date"].str[:7]).groupby(["month", "team"])["miss
 S["monthly_qa_miss_pct"] = [
     {"month": r.month, "team": r.team, "pct": round(100 * r["mean"], 1), "n": int(r["size"])}
     for _, r in m.iterrows()]
+ms = a.assign(month=a["decided_date"].str[:7]).groupby("month").agg(
+    str_rate=("str_filed", "mean"), n=("str_filed", "size"),
+    analysts=("analyst_id", "nunique"))
+S["monthly_str_per_1000"] = [
+    {"month": k, "rate": round(1000 * r.str_rate, 1), "n": int(r.n), "analysts": int(r.analysts)}
+    for k, r in ms.iterrows()]
 S["people_per_team"] = a.groupby("team")["analyst_id"].nunique().to_dict()
 S["privacy_rule"] = "No figure is shown for fewer than 3 analysts or fewer than 3 alerts."
 
